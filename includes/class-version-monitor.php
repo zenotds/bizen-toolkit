@@ -113,8 +113,27 @@ class Bizen_Version_Monitor {
 		return [ 'version' => $version, 'source' => 'github', 'ref' => $repo ];
 	}
 
-	public static function get_results(): array {
-		return get_option( self::OPTION, [] );
+	/**
+	 * Stored results, matched against the installed modules: the rows date from
+	 * the last check, and a toolkit update may since have bumped a module or
+	 * made it core.
+	 *
+	 * @param Bizen_Module[] $modules
+	 */
+	public static function get_results( array $modules ): array {
+		$results = [];
+
+		foreach ( get_option( self::OPTION, [] ) as $id => $row ) {
+			$module = $modules[ $id ] ?? null;
+			if ( ! $module || ! ( $module->get_source_slug() || $module->get_source_repo() ) ) {
+				continue;
+			}
+
+			$row['has_update'] = version_compare( $row['upstream_version'], $module->get_source_version() ?? '0', '>' );
+			$results[ $id ]    = $row;
+		}
+
+		return $results;
 	}
 
 	public static function trigger_check_now(): void {

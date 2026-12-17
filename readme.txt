@@ -31,6 +31,9 @@ Included modules:
 
 == Changelog ==
 
+= 1.6.3 =
+* The Updates counter no longer includes modules that have become core, such as Disable Flamingo Addressbook, or updates already bundled in the installed version. It is right as soon as the toolkit is updated, without waiting for the next version check
+
 = 1.6.2 =
 * Disable Flamingo Addressbook is now a core module, maintained in-house instead of tracked against the WP.org plugin, whose 1.1 only changes the text domain. Nothing changes on sites using it. The "Upstream 1.1" notice goes away at the next version check
 

@@ -188,7 +188,7 @@ class Bizen_Admin_Panel {
 		$modules = $this->loader->get_modules();
 		$groups  = $this->group_modules( $modules );
 		$labels  = $this->categories();
-		$monitor = Bizen_Version_Monitor::get_results();
+		$monitor = Bizen_Version_Monitor::get_results( $modules );
 		$updates = count( array_filter( $monitor, fn( $row ) => ! empty( $row['has_update'] ) ) );
 
 		$active = 0;
@@ -439,7 +439,7 @@ class Bizen_Admin_Panel {
 
 	/** The Updates view; also returned on its own by the "Check now" AJAX call. */
 	private function render_updates(): void {
-		$monitor    = Bizen_Version_Monitor::get_results();
+		$monitor    = Bizen_Version_Monitor::get_results( $this->loader->get_modules() );
 		$next_check = wp_next_scheduled( Bizen_Version_Monitor::CRON_HOOK );
 		$tracked    = array_filter( $this->loader->get_modules(), fn( $module ) => $module->get_source_slug() || $module->get_source_repo() );
 		?>
