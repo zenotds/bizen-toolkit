@@ -31,6 +31,9 @@ Included modules:
 
 == Changelog ==
 
+= 1.6.2 =
+* Disable Flamingo Addressbook is now a core module, maintained in-house instead of tracked against the WP.org plugin, whose 1.1 only changes the text domain. Nothing changes on sites using it. The "Upstream 1.1" notice goes away at the next version check
+
 = 1.6.1 =
 * New module: Term Order — drag-and-drop ordering of taxonomy terms with an Order column, applied wherever terms are listed by default. Uses the term_order column of Category Order and Taxonomy Terms Order and similar plugins, so existing orders are kept. With WPML each language has its own order; "Sync order across languages" copies the order of the language shown to the others
 

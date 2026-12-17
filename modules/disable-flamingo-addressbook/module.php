@@ -2,15 +2,19 @@
 /**
  * Disable Flamingo Addressbook module.
  *
- * Vendored from Disable Flamingo Addressbook v1.0 by Christian Sabo (GPL-2.0+)
- * WP.org: https://wordpress.org/plugins/disable-flamingo-addressbook/
+ * Bizen module — written and maintained by Bizen (https://bizen.it).
+ *
+ * Started as a vendored copy of Disable Flamingo Addressbook v1.0 by Christian
+ * Sabo (GPL-2.0+, https://wordpress.org/plugins/disable-flamingo-addressbook/).
+ * Now maintained in-house and no longer tracked upstream; upstream 1.1 only
+ * changed the text domain.
  *
  * Stops Flamingo from collecting personal data into its address book:
  * unhooks the user-profile and comment listeners, and blanks the contact
  * args so Flamingo_Contact::add() aborts (it bails on an empty email).
  * Existing address book entries are not affected.
  *
- * Bizen addition over upstream: hides the Address Book screen from the
+ * Also hides the Address Book screen from the
  * admin menu and redirects direct URL access to the Inbound Messages list.
  */
 
@@ -36,14 +40,6 @@ return new class extends Bizen_Module {
 
 	public function get_category(): string {
 		return 'form';
-	}
-
-	public function get_source_slug(): ?string {
-		return 'disable-flamingo-addressbook';
-	}
-
-	public function get_source_version(): ?string {
-		return '1.0';
 	}
 
 	public function get_dependencies(): array {
